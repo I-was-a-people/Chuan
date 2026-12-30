@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1,user-scalable=no" name="viewport">
+<title>无边界 · 梦核光影世界</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<div id="loading"><div class="t">正在生成世界</div><div class="s">DUSK / GRASSLAND / MIRROR LAKE / ENDLESS</div></div>
+
+<div id="ui">
+  <div class="panel" id="title">
+    <h1>无 边 界 · 上 天 使 者</h1>
+    <p>第三人称操控手绘角色「上天」· 球体开孔、孔里浮着头部本体<br>四维生物：兵器从背后裂隙飘出，手上最多留两件 · 单击左键推进七连招</p>
+  </div>
+
+  <div class="panel" id="ctrl">
+    <label>画面亮度 <span id="ev">0.72</span></label>
+    <input id="expo" max="1.15" min="0.45" step="0.01" type="range" value="0.72">
+    <label style="margin-top:12px">梦核光影 <span id="bv">0.16</span></label>
+    <input id="bloom" max="0.6" min="0" step="0.01" type="range" value="0.16">
+    <label style="margin-top:12px">草海密度 <span id="dv">100%</span></label>
+    <input id="density" max="1" min="0.25" step="0.01" type="range" value="1">
+    <label style="margin-top:12px">风力 / 倒伏 <span id="wv">100%</span></label>
+    <input id="wind" max="1.6" min="0.25" step="0.01" type="range" value="1">
+    <div class="row"><span>自动漫游</span><button id="roam">关闭</button></div>
+    <div class="row"><span>自由飞行</span><button id="fly">关闭 G</button></div>
+    <div class="row"><span>镜头距离</span><span id="cd">26</span></div>
+    <div class="row"><span>界面</span><button id="hideui">隐藏 H</button></div>
+  </div>
+
+  <div class="panel" id="combat">
+    <h2>引 力 核 心 · 战 斗</h2>
+    <div id="moonrite-banner" style="display:none; color:#eaf4ff; text-shadow:0 0 12px #9fd8ff,0 0 26px #cfe8ff; font-size:15px; letter-spacing:3px; text-align:center; margin:6px 0 2px">银月升起，残影重聚</div>
+    <div id="c-weps"></div>
+    <div id="c-attr"></div>
+    <div class="ln"><span>手上兵器</span><span id="c-hold">0/2</span></div>
+    <div class="ln"><span>玩家</span><span id="c-state">—</span></div>
+    <div class="ln"><span>备用机体</span><span id="c-clones">3 / 3</span></div>
+    <div class="ln"><span>小怪波次</span><span id="c-wave">1</span></div>
+    <div class="ln"><span>存档点</span><span id="c-check">无</span></div>
+    <div class="ln"><span>招式</span><span id="c-move">—</span></div>
+    <div class="ln"><span>锁定</span><span id="c-enemy">—</span></div>
+    <div id="c-bosses"></div>
+    <div class="ln"><span>挥动范围</span><span id="c-leash">R ≤ 3.1</span></div>
+    <div class="ln"><span>地面</span><span id="c-ground">完好</span></div>
+    <div class="res" id="c-guard-res">
+      <div class="resrow"><span>架剑力</span><div class="resbar"><i id="c-guardbar"></i></div><b id="c-guardtxt">100%</b></div>
+      <div class="resrow"><span>架势</span><div class="resbar p"><i id="c-stancebar"></i></div><b id="c-stancetxt">0%</b></div>
+    </div>
+    <div id="loglist"></div>
+    <div class="btns">
+      <button id="c-auto">托管演示：关</button>
+      <button id="c-shatter">碎裂演示</button>
+      <button id="c-core">核心修补</button>
+      <button id="c-reset">重置战斗</button>
+    </div>
+  </div>
+
+  <div class="panel" id="help">
+    <b>按住鼠标左键拖动</b> 整圈自由转视角（不拖动＝单击出招） &nbsp;·&nbsp; <b>WASD</b> 走 &nbsp;·&nbsp; <b>滚轮</b> 远近 &nbsp;·&nbsp; <b>空格</b> 小跳 &nbsp;·&nbsp; <b>T</b> 登岛 &nbsp;·&nbsp; <b>G</b> 飞 &nbsp;·&nbsp; <b>H</b> 隐藏<br>
+    <b>左键</b> 单击出一招，连按七下打完七连招 &nbsp;·&nbsp; <b>右键 / K</b> 敌人出手瞬间举兵器格挡（可弹反）<br>
+    <b>按住 Alt</b> 画面变慢，鼠标拖到兵器上选中 &nbsp;·&nbsp; <b>N</b> 切目标 &nbsp;·&nbsp; <b>R</b> 归位 &nbsp;·&nbsp; <b>V</b> 托管 &nbsp;·&nbsp; <b>B</b> 重置
+  </div>
+
+  <div class="panel" id="legend">
+    <div class="item"><i style="background:#d4c4a9"></i>天空 · 暖灰白</div>
+    <div class="item"><i style="background:#e4ebef"></i>山脉 · 冷灰雪顶</div>
+    <div class="item"><i style="background:#e6e7e3"></i>地面 · 柔白</div>
+    <div class="item"><i style="background:#6f9c3c"></i>草叶 · 亮绿（自然草海）</div>
+    <div class="item"><i style="background:#5d7355"></i>针叶林 · 深绿高树</div>
+    <div class="item"><i style="background:#33454e"></i>湖水 · 深蓝灰</div>
+    <div class="item"><i style="background:#9fb0b4"></i>湖纹 · 细碎水光</div>
+    <div class="item"><i style="background:#eadfbe"></i>太阳 · 柔和暖金</div>
+    <div class="item"><i style="background:#f1f4f2"></i>角色 · 光之上天使者</div>
+    <div class="item"><i style="background:#ffb488"></i>人马座 · 唯一首领（场地锁定）</div>
+    <div class="item"><i style="background:#ffb98a"></i>三角锥 &nbsp;<i style="background:#9fc8e8"></i>正方形 &nbsp;<i style="background:#c8a8e0"></i>菱形 &nbsp;<i style="background:#9fe0b8"></i>圆形 · 四小怪</div>
+  </div>
+  <div id="wepwheel">
+    <div class="ww-item" data-i="0" style="left:50%; top:6%">零灵</div>
+    <div class="ww-item" data-i="1" style="left:84%; top:27%">光</div>
+    <div class="ww-item" data-i="2" style="left:84%; top:73%">环</div>
+    <div class="ww-item" data-i="3" style="left:50%; top:94%">木</div>
+    <div class="ww-item" data-i="4" style="left:16%; top:73%">霜</div>
+    <div class="ww-item" data-i="5" style="left:16%; top:27%">雷</div>
+    <div class="ww-hub">按住 Alt<br>拖到兵器</div>
+  </div>
+  <div id="stat"></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/Pass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/MaskPass.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+
+<!-- 世界：基础配置 / 数学 -->
+<script src="js/00-config.js"></script>
+
+<!-- 世界：地形数据与渲染 -->
+<script src="js/10-world-data.js"></script>
+<script src="js/20-scene.js"></script>
+<script src="js/25-postfx.js"></script>
+<script src="js/30-reflection.js"></script>
+<script src="js/35-materials.js"></script>
+<script src="js/40-grass.js"></script>
+<script src="js/45-chunks.js"></script>
+<script src="js/50-collision.js"></script>
+<script src="js/55-hero-isles.js"></script>
+<script src="js/60-interaction.js"></script>
+<script src="js/65-input.js"></script>
+<script src="js/70-main-loop.js"></script>
+
+<!-- 战斗内核：常量 / 角色 / 招式 / 命中 / 碎裂 -->
+<script src="js/75-combat-core.js"></script>
+<script src="js/78-combat-pieces.js"></script>
+<script src="js/80-combat-actor.js"></script>
+<script src="js/81-combat-moves.js"></script>
+<script src="js/82-combat-resources.js"></script>
+<script src="js/83-combat-shatter.js"></script>
+<script src="js/84-combat-hud.js"></script>
+<script src="js/85-combat-step.js"></script>
+<script src="js/86-combat-duel.js"></script>
+<script src="js/87-combat-trees.js"></script>
+<script src="js/88-combat-parts.js"></script>
+<script src="js/89-combat-guard.js"></script>
+<script src="js/90-combat-trail.js"></script>
+
+<!-- 战斗：历次玩法迭代（V17 起） -->
+<script src="js/91-combat-v17.js"></script>
+<script src="js/92-combat-ai.js"></script>
+<script src="js/93-combat-v22.js"></script>
+<script src="js/94-combat-v24.js"></script>
+<script src="js/95-combat-v25.js"></script>
+<script src="js/96-combat-water.js"></script>
+<script src="js/97-char-skins.js"></script>
+<script src="js/98-combat-v27.js"></script>
+<script src="js/99-boot.js"></script>
+
+<!-- 调试文件：js/test.js 存在才加载（不存在就静默跳过，正式模式等于没有这一段） -->
+<script>
+(function () {
+  var s = document.createElement('script');
+  s.src = 'js/test.js';
+  s.async = false;
+  s.onload = function () {
+    var b = document.getElementById('dbgbadge');
+    if (!b) { b = document.createElement('div'); b.id = 'dbgbadge'; document.body.appendChild(b); }
+    b.innerHTML = '调试模式 · 已加载 <b>js/test.js</b> &nbsp;·&nbsp; <b>Tab</b> 原地生成一个不可操控的镜像实体';
+    b.style.display = 'block';
+    if (typeof logEvent === 'function')
+      logEvent('调试文件 js/test.js 已加载：按 Tab 在脚下生成一个和玩家一模一样的镜像实体（不能操控）', 'cy');
+  };
+  s.onerror = function () { /* js/test.js 不存在：不提示、不报错 */ };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
